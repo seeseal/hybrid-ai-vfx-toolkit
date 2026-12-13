@@ -1,0 +1,231 @@
+<section class="sec" id="prompt">
+ <div class="lab">Prompt builder</div>
+ <div class="body">
+  <h2>Fill boxes. <span class="m">Copy prompt.</span></h2>
+  <ul class="pills" aria-label="Prompt order">
+   <li>1 Style</li>
+   <li>2 Performance</li>
+   <li>3 Location</li>
+   <li>4 Look and light</li>
+   <li>5 Camera</li>
+   <li>6 Sound</li>
+  </ul>
+  <div class="two">
+   <form id="f">
+    <label for="track">Path</label>
+    <select id="track"><option value="A">A · New world</option><option value="B">B · New light only</option><option value="AB">A+B · Both</option></select>
+    <label for="style">1 · Style line</label>
+    <select id="style">
+     <option>Photoreal feature film, shot on ARRI Alexa with Panavision primes, 35mm film look, fine grain, natural skin texture</option>
+     <option>Photoreal, anamorphic lenses, ARRI Alexa 35, low-key motivated lighting, 35mm film grain, natural skin texture</option>
+     <option>Photoreal, handheld documentary feel, 16mm film grain, available light, natural skin texture</option>
+    </select>
+    <label for="act">2 · Performance (no dialogue)</label>
+    <textarea id="act">0–4s: he lies on the rubble, chest heaving, then turns his head toward camera.
+4–8s: he pushes up onto one elbow and looks past the lens.</textarea>
+    <label for="place">3 · Location</label>
+    <input id="place" value="a ruined city street at dusk; keep the collapsed overpass, the burnt bus and the street layout">
+    <label for="light">4 · Look and light</label>
+    <input id="light" value="dusty orange and teal; main light from a burning building camera-left, cool sky fill in the shadows">
+    <label for="cam">5 · Camera</label>
+    <input id="cam" value="keep the move and framing exactly as in the clip: low angle, 35mm lens, slow push-in, focus racks to the skyline at 4s">
+    <label for="snd">6 · Sound</label>
+    <input id="snd" value="distant sirens, crackling fire, wind carrying ash">
+    <label for="dur">Clip length (seconds)</label>
+    <input id="dur" type="number" min="4" max="30" step="1" value="8" inputmode="numeric" aria-describedby="durh">
+    <p class="note" id="durh">4 to 30 s. Match your clip. Sample values: replace them.</p>
+   </form>
+   <div>
+    <div class="row"><div class="seg" role="group" aria-label="Prompt format"><button type="button" id="mText" aria-pressed="true">Text</button><button type="button" id="mJson" class="ghost" aria-pressed="false">JSON</button></div><span id="msg" class="note" aria-live="polite"></span><button type="button" id="copy">Copy prompt</button></div>
+    <pre id="out"></pre>
+   </div>
+  </div>
+  <p class="note">Tag in upload order: <b>@Video 1</b> clip, <b>@Image 1</b> look frame, <b>@Image 2+</b> the rest. One job per reference.</p>
+ </div>
+</section>
+
+<section class="sec" id="check">
+ <div class="lab">Final check</div>
+ <div class="body">
+  <h2>Check all twelve. <span class="m">Then call it done.</span></h2>
+  <ul class="check">
+   <li><label><input type="checkbox"> Face matches real actor exactly</label></li>
+   <li><label><input type="checkbox"> Expressions and small movements kept</label></li>
+   <li><label><input type="checkbox"> Lips match the words</label></li>
+   <li><label><input type="checkbox"> Camera move matches real clip, not location photo</label></li>
+   <li><label><input type="checkbox"> Light on correct side of face</label></li>
+   <li><label><input type="checkbox"> Light matches shots before and after</label></li>
+   <li><label><input type="checkbox"> Skin natural, not waxy</label></li>
+   <li><label><input type="checkbox"> No glowing edges around person</label></li>
+   <li><label><input type="checkbox"> Hands and props stay solid</label></li>
+   <li><label><input type="checkbox"> No flicker in shadows</label></li>
+   <li><label><input type="checkbox"> Location details same between shots</label></li>
+   <li><label><input type="checkbox"> Costume matches outfit photos</label></li>
+  </ul>
+  <div class="rows">
+   <details><summary>Waxy skin: fixes</summary>
+    <p>Prompt "natural skin texture, no smoothing".</p>
+    <p>Light close-ups for real.</p>
+    <p>Add real film grain over everything.</p>
+    <p>Render close-ups at 1080p or higher.</p>
+   </details>
+  </div>
+  <div id="qc" hidden></div>
+ </div>
+</section>
+
+<section class="sec" id="limits">
+ <div class="lab">AI limits</div>
+ <div class="body">
+  <h2>Strong on wides. <span class="m">Weak on close-ups.</span></h2>
+  <div>
+   <div class="meter"><span>Wide shots, deep locations</span><div><div class="bar" role="img" aria-label="Strong"><i style="width:92%;background:var(--ok)"></i></div><small class="lvl">Strong</small></div></div>
+   <div class="meter"><span>Drone shots</span><div><div class="bar" role="img" aria-label="Strong"><i style="width:90%;background:var(--ok)"></i></div><small class="lvl">Strong</small></div></div>
+   <div class="meter"><span>Moving light on moving person</span><div><div class="bar" role="img" aria-label="Strong"><i style="width:78%;background:var(--ok)"></i></div><small class="lvl">Strong</small></div></div>
+   <div class="meter"><span>Testing looks before shoot</span><div><div class="bar" role="img" aria-label="Strong"><i style="width:88%;background:var(--ok)"></i></div><small class="lvl">Strong</small></div></div>
+   <div class="meter"><span>Fixing one shot, no reshoot</span><div><div class="bar" role="img" aria-label="Strong"><i style="width:72%;background:var(--ok)"></i></div><small class="lvl">Strong</small></div></div>
+   <div class="meter"><span>Medium shots</span><div><div class="bar" role="img" aria-label="Okay"><i style="width:60%;background:var(--warm)"></i></div><small class="lvl">Okay</small></div></div>
+   <div class="meter"><span>Close-ups, skin detail</span><div><div class="bar" role="img" aria-label="Weak"><i style="width:32%;background:var(--bad)"></i></div><small class="lvl">Weak</small></div></div>
+   <div class="meter"><span>Light on correct face side</span><div><div class="bar" role="img" aria-label="Weak"><i style="width:40%;background:var(--bad)"></i></div><small class="lvl">Weak</small></div></div>
+   <div class="meter"><span>Fast movement, fine shadows</span><div><div class="bar" role="img" aria-label="Weak"><i style="width:35%;background:var(--bad)"></i></div><small class="lvl">Weak</small></div></div>
+  </div>
+  <div class="stats">
+   <div><b>8/10</b><small>Ease</small></div>
+   <div><b>7/10</b><small>Visual quality</small></div>
+   <div><b>10/10</b><small>Time saved</small></div>
+   <div><b>9/10</b><small>Money saved</small></div>
+  </div>
+  <p class="note">Rough guide. Scores: one solo ~2-minute one-take, one weekend, about $450.</p>
+  <div id="good" hidden></div>
+ </div>
+</section>
+
+<section class="sec" id="costs">
+ <div class="lab">Costs</div>
+ <div class="body">
+  <h2>What 10 seconds costs. <span class="m">Magnific credits.</span></h2>
+  <div class="stats">
+   <div><b>2,400</b><small>Seedance 2.5 draft, 480p</small></div>
+   <div><b>20,800</b><small>Seedance 2.5, 4K</small></div>
+   <div><b>3,300</b><small>Kling 4.0 edit, 1080p</small></div>
+   <div><b>0</b><small>Colour grade, any setting</small></div>
+  </div>
+  <div class="card warn"><p>Higgsfield and Magnific credits are different units. Never compare.</p></div>
+  <h3>Your 10 s footage, new world (Magnific)</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Model</th><th>Setting</th><th>Credits</th></tr></thead><tbody>
+   <tr><td>Grok</td><td>720p, 8 s max (quote is 8 s)</td><td>640</td></tr>
+   <tr><td>Kling 4.0 Flash</td><td>720p only</td><td>1,200</td></tr>
+   <tr><td>Gemini Omni 1.2 Flash (beta)</td><td>720p</td><td>1,400</td></tr>
+   <tr><td>HappyWan (beta)</td><td>720p</td><td>1,400</td></tr>
+   <tr><td>MAGI-2 (beta)</td><td>1080p only</td><td>1,500</td></tr>
+   <tr><td>Gemini Omni 1.1 (beta)</td><td>720p</td><td>1,600</td></tr>
+   <tr><td>MiniMax H3</td><td>768p</td><td>1,840</td></tr>
+   <tr><td>Gemini Omni 1.2 Flash (beta)</td><td>1080p</td><td>2,000</td></tr>
+   <tr><td>Kling 4.0</td><td>720p</td><td>2,200</td></tr>
+   <tr><td>MiniMax H3</td><td>2K</td><td>2,200</td></tr>
+   <tr><td><b>Seedance 2.5</b></td><td>480p</td><td>2,400</td></tr>
+   <tr><td>Gemini Omni 1.1 (beta)</td><td>1080p</td><td>2,400</td></tr>
+   <tr><td>Seedance 2.0</td><td>720p</td><td>2,800</td></tr>
+   <tr><td>HappyWan (beta)</td><td>1080p</td><td>2,800</td></tr>
+   <tr><td>Kling 4.0</td><td>1080p</td><td>3,300</td></tr>
+   <tr><td>Seedance 2.5 Flash</td><td>720p max</td><td>3,400</td></tr>
+   <tr><td>Gemini Omni 1.2 Flash (beta)</td><td>4K</td><td>4,200</td></tr>
+   <tr><td>Gemini Omni 1.1 (beta)</td><td>4K</td><td>4,800</td></tr>
+   <tr><td><b>Seedance 2.5</b></td><td>720p</td><td>5,200</td></tr>
+   <tr><td>Runway Aleph 2</td><td>No resolution option</td><td>5,850</td></tr>
+   <tr><td>Seedance 2.0</td><td>1080p</td><td>7,000</td></tr>
+   <tr><td>Kling 4.0</td><td>4K</td><td>8,750</td></tr>
+   <tr><td><b>Seedance 2.5</b></td><td>1080p</td><td>10,800</td></tr>
+   <tr><td>Illusion (motion transfer)</td><td>1080p</td><td>13,600</td></tr>
+   <tr><td><b>Seedance 2.5</b></td><td>4K</td><td>20,800</td></tr>
+  </tbody></table></div>
+  <h3>Look-frame images, credits each</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Model</th><th>Higgsfield</th><th>Magnific</th></tr></thead><tbody>
+   <tr><td>Seedream 5.0 Pro</td><td>2.5 at 2K (max)</td><td>175 at 2K (max)</td></tr>
+   <tr><td>Seedream 5.5</td><td>2.5 at 4K</td><td>40 at 2K, 85 at 3K (max)</td></tr>
+   <tr><td>Nano Banana 3</td><td>0.75 at 2K</td><td>65 at 2K, 145 at 4K</td></tr>
+   <tr><td>Nano Banana Pro</td><td>2 at 2K</td><td>75 at 2K, 150 at 4K</td></tr>
+   <tr><td>Nano Banana 2</td><td>2 at 2K, 3 at 4K</td><td>75 at 2K, 150 at 4K</td></tr>
+   <tr><td>GPT Image 2.6</td><td>1.75 at 2K, medium quality</td><td>135 at 2K, 205 at 4K, default quality</td></tr>
+   <tr><td>Seedream 5 Flash</td><td>Not quoted</td><td>35 at 2K (max)</td></tr>
+   <tr><td>Seedream 4.5</td><td>Not quoted</td><td>50 at 2K, 50 at 4K</td></tr>
+   <tr><td>Magnific One</td><td>Not listed</td><td>180 at 2K, 250 at 4K</td></tr>
+  </tbody></table></div>
+  <p class="note">Checked 12 Dec 2026. Pro plan. Higgsfield prices on this page are text-only; footage costs more. Footage reference adds about 20–35% on Seedance 2.5.</p>
+ </div>
+</section>
+
+<section class="sec" id="cases">
+ <div class="lab">Real productions</div>
+ <div class="body">
+  <h2>Real productions <span class="m">doing this now.</span></h2>
+  <div class="black">
+   <div class="cards">
+    <div class="card"><div class="big">$70M</div><h3>Bitcoin: Killing Satoshi</h3><p>Gray-screen showroom. 20 shoot days, 30 weeks post.</p></div>
+    <div class="card"><div class="big">40 → 6</div><h3>Crooks (Singapore)</h3><p>Tries per usable shot, after splitting into layers.</p></div>
+    <div class="card"><div class="big">20×</div><h3>House of David (Amazon)</h3><p>Generated 20 times more than it used.</p></div>
+    <div class="card"><div class="big">10×</div><h3>El Eternauta (Netflix)</h3><p>Faster than traditional VFX, says Netflix.</p></div>
+   </div>
+  </div>
+  <p class="note">Figures are producer-reported.</p>
+ </div>
+</section>
+
+<section class="sec" id="money">
+ <div class="lab">Save money</div>
+ <div class="body">
+  <h2>Seven ways <span class="m">to spend less.</span></h2>
+  <ol class="steps">
+   <li><div><b>Plain background</b><span>Less for AI to fix. Fewer tries.</span></div></li>
+   <li><div><b>Match light on set</b><span>AI only nudges. It does not rebuild.</span></div></li>
+   <li><div><b>Lock the look on a still</b><span>Pictures cost little. Video costs a lot.</span></div></li>
+   <li><div><b>Draft at 480p</b><span>Find mistakes cheap. Upscale only the winner.</span></div></li>
+   <li><div><b>720p by default</b><span>1080p and 4K for wides and hero shots.</span></div></li>
+   <li><div><b>Don't generate twice</b><span>AI fills real gaps only.</span></div></li>
+   <li><div><b>Clips of 5 to 15 seconds</b><span>Up to 30 s only for planned one-takes.</span></div></li>
+  </ol>
+  <div id="save" hidden></div>
+ </div>
+</section>
+
+<section class="sec" id="rights">
+ <div class="lab">Rights</div>
+ <div class="body">
+  <h2>Get consent. <span class="m">Label the AI.</span></h2>
+  <div class="cards">
+   <div class="card"><h3>Actor's written OK</h3><p>Specific written consent for AI changes. Before the shoot. You hold face and voice consents, not the platform.</p></div>
+   <div class="card"><h3>References</h3><p>Moodboard anything. Generator inputs need permission. Own photos safest.</p></div>
+   <div class="card"><h3>Platform terms</h3><p>Higgsfield trains on uploads unless Enterprise. Keep C2PA marks.</p></div>
+   <div class="card"><h3>Labelling</h3><p>EU: label realistic AI-altered content from 2 August 2026.</p></div>
+  </div>
+  <p class="note">Not legal advice.</p>
+ </div>
+</section>
+
+<section class="sec" id="words">
+ <div class="lab">Glossary</div>
+ <div class="body">
+  <h2>Set words, <span class="m">plain meaning.</span></h2>
+  <div class="rows">
+   <details><summary>Cyc</summary><p>Studio wall curving into floor. No visible corner.</p></details>
+   <details><summary>Plate</summary><p>AI-made location picture used as background reference.</p></details>
+   <details><summary>Look frame</summary><p>One still from your clip, restyled. Video copies it.</p></details>
+   <details><summary>Motivation of light</summary><p>Where scene light seems to come from: window, lamp, moon.</p></details>
+   <details><summary>Stand-in</summary><p>On-set person or object. AI changes its look later.</p></details>
+   <details><summary>Character sheet</summary><p>Four views of an AI person, for consistency.</p></details>
+   <details><summary>Video-to-video (V2V)</summary><p>AI redraws your real clip, keeping the motion.</p></details>
+   <details><summary>Vocal stem</summary><p>Song with singing only. Helps lip-sync.</p></details>
+   <details><summary>Log</summary><p>Flat camera picture style. Keeps detail for grading.</p></details>
+   <details><summary>Draft / upres</summary><p>Cheap low-res test, then same result rendered sharp.</p></details>
+   <details><summary>Camera-left / right</summary><p>Left or right seen from camera, not actor.</p></details>
+   <details><summary>Performance sheet</summary><p>Several angles of one take, side by side, labelled.</p></details>
+   <details><summary>Texture capture</summary><p>Photographing real streets to build AI locations.</p></details>
+   <details><summary>Style line</summary><p>One sentence for the film's look, in every prompt.</p></details>
+   <details><summary>3D blockout</summary><p>Rough 3D set model for placing cameras and actors.</p></details>
+   <details><summary>Cut on action</summary><p>Cut hidden inside fast movement or a flash.</p></details>
+   <details><summary>LUT</summary><p>Colour preset giving every shot the same grade.</p></details>
+   <details><summary>MCP</summary><p>Connector letting Claude drive tools like Higgsfield.</p></details>
+  </div>
+  <div id="gl" hidden></div>
+ </div>
+</section>

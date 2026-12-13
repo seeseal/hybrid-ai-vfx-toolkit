@@ -1,0 +1,168 @@
+<section class="sec" id="specs">
+ <div class="lab">Hard limits</div>
+ <div class="body">
+  <h2>Know the limits <span class="m">before you shoot.</span></h2>
+  <div class="black">
+   <div class="stats">
+    <div><b>30 s</b><small>reference video, in total</small></div>
+    <div><b>30 · 10 · 10</b><small>images · videos · audio, max</small></div>
+    <div><b>200 MB</b><small>per reference video</small></div>
+    <div><b>10-bit</b><small>1080p and 4K output is H.265</small></div>
+   </div>
+  </div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Higgsfield, Seedance 2.5</th><th>Credits per second</th><th>Per 10 s</th></tr></thead><tbody>
+   <tr><td>480p draft</td><td>3</td><td>30</td></tr>
+   <tr><td>720p</td><td>7</td><td>70</td></tr>
+   <tr><td>1080p</td><td>16</td><td>160</td></tr>
+   <tr><td>4K</td><td>28</td><td>280</td></tr>
+  </tbody></table></div>
+  <p class="note">Text-to-video prices. Checked Dec 2026.</p>
+  <div class="cards">
+   <div class="card warn"><h3>Test one real face first</h3><p>ByteDance's API refuses real faces. Higgsfield's rule is undocumented. Test one clip of your actor before planning the shoot.</p></div>
+  </div>
+  <div class="rows">
+   <details><summary>Clip lengths</summary><p>Each reference clip 2–30 s.</p><p>Editing a video: 4–30 s.</p><p>Output clips 4–30 s.</p></details>
+   <details><summary>Reference count and tags</summary><p>50 references total per generation.</p><p>Tag @Image 1, @Video 1, @Audio 1 in upload order.</p></details>
+   <details><summary>File formats</summary><p>Video: MP4 or MOV, H.264/H.265, 24–60 fps, 300–6000 px a side.</p><p>Images under 30 MB.</p><p>Audio (wav/mp3) under 15 MB.</p></details>
+   <details><summary>Price extras</summary><p>Footage-reference runs can cost more per second.</p><p>480p draft finalises at 1080p or 4K, no re-prompt.</p><p>Keep drafts no longer than 7 days.</p></details>
+   <details><summary>Glitch: clip won't play</summary><p>H.265 output. Transcode before editing.</p></details>
+   <details><summary>Glitch: fingerprint texture</summary><p>Keep reference images no bigger than output resolution.</p></details>
+   <details><summary>Glitch: glowing eyes</summary><p>Add "normal human eyes". Use calmer emotion words.</p></details>
+   <details><summary>Glitch: unwanted subtitles or music</summary><p>Say "no subtitles, no music" at start and end.</p></details>
+   <details><summary>Glitch: timing drift</summary><p>Edits drift about 0.3 s. Leave handles.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="myths">
+ <div class="lab">Myth check</div>
+ <div class="body">
+  <h2>Myth <span class="m">or method?</span></h2>
+  <div class="rows">
+   <details><summary>JSON prompts are a game changer: No proof</summary><p>Structure helps, not JSON: one job per reference, one change per pass.</p></details>
+   <details><summary>Gray cyc beats white or green: Partly</summary><p>Gray for whole-frame AI replacement. Green for keying over many backgrounds.</p></details>
+   <details><summary>Draft at 480p, then upscale: True</summary><p>Higgsfield finalises the 480p draft at 1080p or 4K. Motion kept. 480p costs about a ninth of 4K.</p></details>
+   <details><summary>Do it all in one prompt: False</summary><p>Combined edits make artifacts. Change one thing per generation.</p></details>
+   <details><summary>Add grain, it looks real: Partly</summary><p>Grain can't restore skin detail. Close-ups: composite the real face over the AI shot.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="onetake">
+ <div class="lab">One-takes</div>
+ <div class="body">
+  <h2>One-takes: <span class="m">film real, AI joins only.</span></h2>
+  <figure>
+   <div class="scroll"><svg style="min-width:640px" viewBox="0 0 900 190" role="img" aria-label="Timeline: real shot 1, then an AI-made transition, then real shot 2, another AI transition, then real shot 3. Each AI join is built from the last 5 seconds of the shot before and the first 5 seconds of the shot after.">
+    <g font-family="Inter,sans-serif" font-size="14">
+     <rect x="0" y="50" width="230" height="56" rx="8" fill="currentColor" opacity=".9"/><text x="115" y="84" text-anchor="middle" fill="var(--bg)">Real shot 1 · walk in</text>
+     <rect x="236" y="50" width="120" height="56" rx="8" fill="var(--warm)"/><text x="296" y="84" text-anchor="middle" fill="#fff">AI join</text>
+     <rect x="362" y="50" width="200" height="56" rx="8" fill="currentColor" opacity=".9"/><text x="462" y="84" text-anchor="middle" fill="var(--bg)">Real shot 2 · POV</text>
+     <rect x="568" y="50" width="120" height="56" rx="8" fill="var(--warm)"/><text x="628" y="84" text-anchor="middle" fill="#fff">AI join</text>
+     <rect x="694" y="50" width="206" height="56" rx="8" fill="currentColor" opacity=".9"/><text x="797" y="84" text-anchor="middle" fill="var(--bg)">Real shot 3 · track out</text>
+     <path d="M180 112 v20 h56 M356 132 h56 v-20" stroke="var(--warm)" stroke-width="2" fill="none"/>
+     <text x="296" y="156" text-anchor="middle" fill="currentColor">last 5 s + first 5 s</text>
+     <text x="296" y="176" text-anchor="middle" fill="currentColor" opacity=".7">go in as video references</text>
+     <text x="0" y="30" fill="currentColor" font-family="Archivo,sans-serif" font-weight="600" font-size="16">Real footage carries the story; AI only stitches</text>
+    </g>
+   </svg></div>
+   <figcaption>Use video references, not stills.</figcaption>
+  </figure>
+  <div class="cards">
+   <div class="card"><h3>Don't use AI twice</h3><p>Fill only unfilmable gaps. Never generate over a generation.</p></div>
+   <div class="card"><h3>Keep failed tries</h3><p>Show the failure to your assistant. Fix prompt or references.</p></div>
+   <div class="card"><h3>Hide the seam</h3><p>Match position and zoom, dissolve. Or cut on action, flash.</p></div>
+   <div class="card"><h3>Block the space in 3D</h3><p>Blender connector: render start, middle, end frames per move.</p></div>
+   <div class="card"><h3>Keep clips short</h3><p>Cap around 30 s. 15 s or less works best.</p></div>
+  </div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Reference</th><th>Its one job</th></tr></thead><tbody>
+   <tr><td>Your real clip</td><td>Actor motion, camera motion, timing, framing, lens character</td></tr>
+   <tr><td>Last 5 s of previous clip</td><td>Continuity across a join</td></tr>
+   <tr><td>3D blockout frames</td><td>Layout and framing at start, middle, end</td></tr>
+   <tr><td>Look image</td><td>New place: materials, colour, light (e.g. Nano Banana)</td></tr>
+   <tr><td>Character sheet</td><td>The person, from any angle</td></tr>
+  </tbody></table></div>
+ </div>
+</section>
+
+<section class="sec" id="models">
+ <div class="lab">Model picks</div>
+ <div class="body">
+  <h2>Best model <span class="m">for each job.</span></h2>
+  <p class="note">Picks from platform recommendations and research, not team tests. Checked 12 Dec 2026.</p>
+  <h3>Stills</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Job</th><th>First pick</th><th>Backup</th><th>Cost</th></tr></thead><tbody>
+   <tr><td>Look frame: actor's real frame, new place</td><td><b>Seedream 5.0 Pro</b></td><td>Seedream 5.5 for 4K</td><td>2.5 (2K)</td></tr>
+   <tr><td>Character sheet (front, back, profiles)</td><td><b>Seedream 5.5</b></td><td>Nano Banana Pro</td><td>2.5 (4K)</td></tr>
+   <tr><td>Photoreal, many references (set, props, actor)</td><td><b>Nano Banana 3</b></td><td>Nano Banana Pro (14 references, 4K)</td><td>0.75 (2K)</td></tr>
+   <tr><td>Environment plate from text only</td><td><b>Nano Banana 3</b></td><td>Soul Location, Cinema Studio Image 2.5</td><td>0.75 (2K)</td></tr>
+   <tr><td>Cinematic concept stills, moodboards</td><td><b>Soul Cinema</b></td><td>Cinema Studio Image 2.5 (to 4K)</td><td>Not quoted</td></tr>
+   <tr><td>Posters, thumbnails, anything with text</td><td><b>GPT Image 2.6</b></td><td>Ideogram 4.5</td><td>1.75 (2K)</td></tr>
+   <tr><td>New photoreal person from text</td><td><b>Soul 2.0</b></td><td>Nano Banana 3</td><td>Not quoted</td></tr>
+   <tr><td>Logos, icons, vectors</td><td><b>Recraft V4.1</b></td><td>Ideogram Vector (Magnific)</td><td>Not quoted</td></tr>
+   <tr><td>Fast, cheap drafts</td><td><b>Nano Banana 2</b></td><td>Seedream 5.0 Flash</td><td>2 (2K)</td></tr>
+  </tbody></table></div>
+  <p class="note">Cost: Higgsfield credits per image.</p>
+  <h3>Video</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Job</th><th>First pick</th><th>Backup</th><th>Cost</th></tr></thead><tbody>
+   <tr><td>Transform footage: new world, same actor and move</td><td><b>Seedance 2.5</b></td><td>Runway Aleph 2.0 (outside these platforms)</td><td>480p 30, 720p 70, 1080p 160, 4K 280</td></tr>
+   <tr><td>Cheap drafts (cannot finalise to 1080p or 4K)</td><td><b>Seedance 2.5 Flash</b></td><td>Seedance 2.0 Mini</td><td>480p 20, 720p 50</td></tr>
+   <tr><td>Budget image to video (B-roll, inserts)</td><td><b>Kling 4.0</b></td><td>Kling 4.0 Flash (15 at 720p)</td><td>720p 25, 1080p 37.5, 4K 90</td></tr>
+   <tr><td>Motion transfer: keep performance, swap character or outfit</td><td><b>Genjutsu</b> (Higgsfield)</td><td>Illusion (Magnific)</td><td>Not quoted (needs a source clip)</td></tr>
+   <tr><td>Several shots in one generation</td><td><b>MAGI-2</b></td><td>Seedance 2.5 multishot (up to 6 shots)</td><td>25 at 1080p</td></tr>
+   <tr><td>Quick staging and motion tests</td><td><b>MiniMax H3 Max</b></td><td>Wan 2.6 (15)</td><td>25 at 768p</td></tr>
+   <tr><td>Relight a real actor properly</td><td><b>Beeble SwitchLight 3</b> (outside these platforms)</td><td>Seedance 2.5 relight pass; Magnific video relight</td><td>Not quoted</td></tr>
+   <tr><td>Lip-sync onto finished video</td><td><b>Sync Lipsync 3</b></td><td>Seedance 2.5 with vocals-only audio reference</td><td>Not quoted</td></tr>
+   <tr><td>Upscale the final picks</td><td><b>Topaz</b></td><td>Bytedance Video Upscale; Seedance draft finalise</td><td>Not quoted</td></tr>
+   <tr><td>Cut the actor out (matte)</td><td><b>Video Background Remover</b></td><td>DaVinci Resolve Magic Mask</td><td>Not quoted</td></tr>
+   <tr><td>HDR / EXR output for a colourist</td><td><b>Luma Ray3.2 Modify</b> (outside these platforms)</td><td>None</td><td>Not quoted</td></tr>
+  </tbody></table></div>
+  <p class="note">Cost: Higgsfield credits per 10 s clip from text. Footage-reference clips cost more.</p>
+  <div class="cards">
+   <div class="card"><h3>Draft cheap, finish expensive</h3><p>Never explore at 4K.</p></div>
+   <div class="card"><h3>One model per job</h3><p>Mixing models mid-scene changes skin and grain.</p></div>
+   <div class="card"><h3>Test one real shot first</h3><p>A top model can still fail on your actor.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="tools">
+ <div class="lab">Other tools</div>
+ <div class="body">
+  <h2>Pick the <span class="m">right tool.</span></h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>Tool</th><th>Best for</th><th>Limit</th></tr></thead><tbody>
+   <tr><td><b>Seedance 2.5</b> (Higgsfield)</td><td>All-in-one: footage, look frame, audio, lip-sync, 4K</td><td>30 s reference video; real-face rule varies</td></tr>
+   <tr><td><b>Runway Aleph 2.0</b></td><td>Background swap, relight across shots from one frame</td><td>Clips up to 30 s, 1080p</td></tr>
+   <tr><td><b>Luma Modify (Ray3.2)</b></td><td>Restyle, keep pose (8 people) and lip-sync; HDR/EXR</td><td>20 s at 24 fps; weak on shaky, dark, blurry</td></tr>
+   <tr><td><b>Beeble SwitchLight 3</b></td><td>Relight real actors: normals, colour, depth passes, HDRIs</td><td>Windows + Nvidia desktop; 16-bit EXR; Nuke, Blender, Unreal plugins</td></tr>
+   <tr><td><b>Autodesk Flow Studio</b></td><td>Camera tracking, clean plates, actor to CG character</td><td>Exports mainly to 3D apps (USD)</td></tr>
+   <tr><td><b>Lightcraft Jetset</b></td><td>iPhone LiDAR camera tracking; live on-set AI preview</td><td>Best for moves with parallax</td></tr>
+   <tr><td><b>Wan VACE</b> (ComfyUI)</td><td>Local GPU runs with depth or pose guides</td><td>Technical setup</td></tr>
+  </tbody></table></div>
+  <p class="note">Specs as of Dec 2026.</p>
+ </div>
+</section>
+
+<section class="sec" id="real">
+ <div class="lab">Final polish</div>
+ <div class="body">
+  <h2>Make it real: <span class="m">the last 10%.</span></h2>
+  <div class="black">
+   <h3>Protect the face in close-ups</h3>
+   <ol class="steps">
+    <li><div><b>Matte the actor</b><span>Resolve Magic Mask, SAM tools, or Beeble/Flow alpha.</span></div></li>
+    <li><div><b>Generate only the world</b><span>AI makes background and light.</span></div></li>
+    <li><div><b>Relight the real actor</b><span>Optional: Beeble passes + HDRI from the AI scene.</span></div></li>
+    <li><div><b>Composite</b><span>Real face and skin on top, AI world behind.</span></div></li>
+   </ol>
+   <p class="note">Works only if the AI pass keeps your camera move.</p>
+  </div>
+  <ol class="steps">
+   <li><div><b>Add lens character</b><span>Depth blur, slight anamorphic softness, chromatic aberration at edges.</span></div></li>
+   <li><div><b>Soften sharp edges</b><span>Resolve Fusion: Edge Detect as mask for Gaussian Blur.</span></div></li>
+   <li><div><b>Add light grain</b><span>Color page, not Edit: Film Grain 35mm 200T preset.</span></div></li>
+   <li><div><b>Grade everything together</b><span>One grade, real and AI. Check skin on vectorscope.</span></div></li>
+   <li><div><b>Lock frame rate, upscale last</b><span>Conform to delivery rate (e.g. 24 fps). Upscale final picks only.</span></div></li>
+  </ol>
+ </div>
+</section>

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Real footage, AI worlds</title>
+<meta name="claude:search" content="A visual, plain-language standard operating procedure for mixing real filmed footage with AI-generated environments and AI relighting. It walks through planning, shooting and finishing in illustrated steps, with do and don't diagrams, a prompt builder with copy buttons, a checklist and a glossary. Also called a hybrid live action and AI VFX workflow, a Seedance video-to-video guide, or a virtual production cheat sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#dcdcd8,#17181a);--card:light-dark(#f4f4f1,#222326);--ink:light-dark(#141414,#ececea);--mute:light-dark(#55565a,#a4a5a9);
+--warm:light-dark(#e2551b,#ff7a3d);--cool:light-dark(#2f5fe0,#7c9bff);--ok:light-dark(#1d7a4c,#58c98d);--bad:light-dark(#c2261d,#ff6b62);--line:light-dark(#bdbdb8,#37383c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.1;margin:0 0 16px;letter-spacing:-.01em}
+b,strong,th,dt{font-weight:600}
+h1{font-size:clamp(34px,5.4vw,54px);font-weight:600}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:600}
+h3{font-size:20px;font-weight:600;line-height:1.25;margin-bottom:8px}
+p{margin:0 0 16px;max-width:68ch}
+.band{padding-block:clamp(40px,6vw,80px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--card)}
+.dark{background:#17181a;color:#ececea;--mute:#a4a5a9;--card:#222326;--line:#37383c}
+nav.scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);background:#111214;color:#ececea;border-bottom:1px solid #2a2b2e}
+nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;padding:0 16px;border-radius:8px;font-weight:500;font-size:14px}
+nav a:focus-visible{outline:2px solid var(--warm);outline-offset:-2px}
+@media(hover:hover){nav a:hover{background:#26272b}}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.lead{font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--mute);max-width:60ch;margin-bottom:24px}
+figure{margin:0}
+svg{display:block;max-width:100%;height:auto}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.alt .card{background:var(--bg)}
+.tag{display:block;font-size:14px;font-weight:600;color:var(--warm);margin-bottom:4px}
+.two{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.split>div{padding:24px;border-radius:12px;border:1px solid var(--line)}
+.real{background:var(--card)}
+.ai{background:var(--card);border-color:var(--warm)!important;box-shadow:inset 4px 0 0 var(--warm)}
+.real h3::before,.ai h3::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:1px;background:var(--ink)}
+.ai h3::before{background:var(--warm)}
+.split ul{margin:8px 0 0;padding-left:20px}
+.split li{margin:4px 0}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.alt .steps li{background:var(--bg)}
+.n{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:600 18px Archivo,sans-serif}
+.steps b{display:block;font-size:16px;margin-bottom:4px}
+.steps span{color:var(--mute);font-size:15px;line-height:1.5}
+.dd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:24px}
+.do,.dont{border-radius:12px;padding:16px;background:var(--card);border:1px solid var(--line)}
+.alt .do,.alt .dont{background:var(--bg)}
+.do{border-top:4px solid var(--ok)}.dont{border-top:4px solid var(--bad)}
+.do svg,.dont svg{border-radius:8px}
+.verdict{font-weight:600;font-family:Archivo,sans-serif;font-size:16px;margin:12px 0 4px}
+.do .verdict{color:var(--ok)}.dont .verdict{color:var(--bad)}
+.do p,.dont p{font-size:14.5px;margin:0}
+.pipe{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;counter-reset:st}
+.pipe div{flex:1 1 140px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;position:relative}
+.alt .pipe div{background:var(--bg)}
+.pipe div b{display:block;font-family:Archivo,sans-serif;font-size:16px;margin-bottom:4px}
+.pipe div small{color:var(--mute);font-size:14px}
+.pipe .hot{border-color:var(--warm);box-shadow:inset 0 3px 0 var(--warm)}.pipe .hot b{color:var(--warm)}
+.flow div b::before{counter-increment:st;content:counter(st) ". ";color:var(--mute)}
+@media(max-width:600px){.pipe .arrow{display:none}.flow div{flex-basis:100%}}
+.arrow{flex:0 0 auto;display:grid;place-items:center;font-size:22px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Archivo,sans-serif}
+label{display:block;font-weight:500;font-size:14px;margin:16px 0 8px}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.alt input,.alt select,.alt textarea{background:var(--bg)}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--cool);outline-offset:2px}
+button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px}
+.seg button{min-height:36px;border:0}
+.seg button.ghost{background:transparent}
+#copy{margin-left:auto;min-height:44px;background:var(--warm);border-color:var(--warm);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+pre{background:#111214;color:#e9e9e6;padding:16px;border-radius:12px;font:13.5px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:520px;overflow:auto;margin:0}
+.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.check label{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:16px;margin:0;background:var(--card);border:1px solid var(--line);padding:12px 16px;border-radius:10px;cursor:pointer;min-height:48px}
+.check input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--warm)}
+.meter{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px}
+.lvl{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.big{font:600 40px/1 Archivo,sans-serif;color:var(--warm);margin-bottom:16px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:0}
+dl div{background:var(--card);border:1px solid var(--line);padding:16px;border-radius:12px}
+dt{font-weight:600;font-family:Archivo,sans-serif;font-size:16px}
+dd{margin:4px 0 0;color:var(--mute);font-size:15px;line-height:1.5}
+.note{font-size:14px;line-height:1.5;color:var(--mute)}
+.hero{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center}}
+@media(max-width:520px){.dd,.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band dark">
+ <div class="in hero">
+  <div>
+   <h1>Film the person for real. Let AI build the world around them.</h1>
+   <p class="lead">A step-by-step guide to putting real footage into AI-made places and light. No VFX experience needed: you plan, you shoot, then AI finishes the background and the lighting.</p>
+   <p class="note">Based on six filmmaker tutorials and case studies (OpenArt, Artlist, Higgsfield and invideo workflows with Seedream 5.0 Pro, Nano Banana 2 and Seedance 2.5), including a 35-scene music video, a feature film shot in an empty gray studio, and a solo one-take shot in an apartment.</p>
+  </div>
+  <figure>
+   <svg viewBox="0 0 900 430" role="img" aria-label="On the left, an actor filmed on a plain gray studio set with one light and a camera. An arrow labelled AI leads to the right, where the same actor stands in a ruined city at night, lit warm from one side.">
+    <defs>
+     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2550"/><stop offset="1" stop-color="#5a3a46"/></linearGradient>
+     <linearGradient id="cyc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f8f8b"/><stop offset="1" stop-color="#b3b3ae"/></linearGradient>
+     <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb070" stop-opacity=".75"/><stop offset="1" stop-color="#ffb070" stop-opacity="0"/></linearGradient>
+     <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff7a3d"/></marker>
+    </defs>
+    <!-- left: studio -->
+    <rect x="0" y="0" width="390" height="430" rx="18" fill="url(#cyc)"/>
+    <path d="M0 300 Q0 330 40 330 L390 330 L390 430 L0 430z" fill="#c4c4bf"/>
+    <ellipse cx="205" cy="352" rx="46" ry="9" fill="#000" opacity=".18"/>
+    <!-- light on stand -->
+    <line x1="58" y1="130" x2="58" y2="345" stroke="#2b2b2b" stroke-width="5"/>
+    <path d="M40 345 L58 320 L76 345" fill="none" stroke="#2b2b2b" stroke-width="5"/>
+    <rect x="34" y="102" width="48" height="36" rx="6" fill="#2b2b2b"/>
+    <path d="M82 104 L200 150 L200 300 L82 136z" fill="url(#beam)"/>
+    <!-- actor -->
+    <g transform="translate(205 0)">
+     <circle cx="0" cy="182" r="22" fill="#3a3330"/>
+     <path d="M-22 182 a22 22 0 0 1 22-22 v44 a22 22 0 0 1-22-22z" fill="#ffb070" opacity=".55"/>
+     <path d="M-34 214 Q0 200 34 214 L42 290 L24 290 L22 350 L4 350 L0 296 L-4 350 L-22 350 L-24 290 L-42 290z" fill="#2f4f8f"/>
+     <path d="M-34 214 Q-17 207 0 205 L0 296 L-4 350 L-22 350 L-24 290 L-42 290z" fill="#ffb070" opacity=".35"/>
+    </g>
+    <!-- camera -->
+    <g transform="translate(320 250)">
+     <rect x="-30" y="-24" width="52" height="34" rx="5" fill="#1e1e1e"/>
+     <rect x="-46" y="-16" width="18" height="18" rx="3" fill="#1e1e1e"/>
+     <circle cx="-48" cy="-7" r="6" fill="#4a6fd0"/>
+     <path d="M-4 10 L-24 95 M-4 10 L16 95 M-4 10 L-4 95" stroke="#1e1e1e" stroke-width="4"/>
+    </g>
+    <text x="20" y="34" font-family="Archivo,sans-serif" font-weight="600" font-size="20" fill="#141414">On set: real</text>
+    <text x="20" y="56" font-family="Inter,sans-serif" font-size="14" fill="#2a2a2a">plain gray wall, one light, real camera move</text>
+    <!-- arrow -->
+    <line x1="400" y1="215" x2="500" y2="215" stroke="#ff7a3d" stroke-width="6" marker-end="url(#ah)"/>
+    <rect x="420" y="168" width="60" height="32" rx="16" fill="#ff7a3d"/>
+    <text x="450" y="190" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="600" font-size="17" fill="#fff">AI</text>
+    <!-- right: world -->
+    <rect x="510" y="0" width="390" height="430" rx="18" fill="url(#sky)"/>
+    <circle cx="830" cy="70" r="26" fill="#dfe6ff" opacity=".9"/>
+    <path d="M510 260 L540 260 L540 170 L585 170 L585 215 L610 215 L610 130 L640 120 L650 140 L650 260 L700 260 L700 190 L745 175 L745 230 L790 230 L790 150 L830 150 L830 205 L870 205 L870 240 L900 240 L900 430 L510 430z" fill="#2a2433"/>
+    <path d="M560 182 l6 0 0 10 -6 0z M620 150 l6 0 0 10 -6 0z M800 165 l6 0 0 10 -6 0z" fill="#ff9a4d"/>
+    <path d="M510 330 L900 330 L900 430 L510 430z" fill="#3a2f35"/>
+    <path d="M540 330 Q600 318 660 330 M760 334 Q820 322 880 334" stroke="#55474c" stroke-width="10" fill="none"/>
+    <ellipse cx="705" cy="352" rx="46" ry="9" fill="#000" opacity=".35"/>
+    <path d="M520 300 L640 170 L700 300z" fill="#ff7a3d" opacity=".18"/>
+    <g transform="translate(705 0)">
+     <circle cx="0" cy="182" r="22" fill="#3a3330"/>
+     <path d="M-22 182 a22 22 0 0 1 22-22 v44 a22 22 0 0 1-22-22z" fill="#ffb070" opacity=".6"/>
+     <path d="M-34 214 Q0 200 34 214 L42 290 L24 290 L22 350 L4 350 L0 296 L-4 350 L-22 350 L-24 290 L-42 290z" fill="#2f4f8f"/>
+     <path d="M-34 214 Q-17 207 0 205 L0 296 L-4 350 L-22 350 L-24 290 L-42 290z" fill="#ffb070" opacity=".4"/>
+    </g>
+    <text x="530" y="34" font-family="Archivo,sans-serif" font-weight="600" font-size="20" fill="#fff">Final: AI world</text>
+    <text x="530" y="56" font-family="Inter,sans-serif" font-size="14" fill="#e6e0ff">same actor, same move, new place and light</text>
+   </svg>
+   <figcaption>The actor, their movement and the camera move stay real. Only the place and the light are made by AI.</figcaption>
+  </figure>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+ <a href="#idea">The big idea</a><a href="#path">Pick a path</a><a href="#plan">1 Plan</a><a href="#shoot">2 Shoot</a><a href="#finish">3 Finish</a><a href="#onetake">One-takes</a><a href="#real">Make it look real</a><a href="#prompt">Prompt builder</a><a href="#check">Checklist</a><a href="#limits">Strong and weak spots</a><a href="#money">Save money</a><a href="#words">Glossary</a>
+</nav>
+
+<section class="band" id="idea">
+ <div class="in">
+  <h2>The big idea: film what AI is bad at faking</h2>
+  <p class="lead">AI is great at inventing places and light. It is bad at inventing a real person's face, acting and movement. So split the work like this:</p>
+  <div class="split" style="margin-top:24px">
+   <div class="real"><h3>Film it for real</h3><ul><li>The actor's face and expressions</li><li>Their acting, lines and lip-sync</li><li>Anyone or anything they touch</li><li>Props in their hands</li><li>The camera move</li></ul></div>
+   <div class="ai"><h3>Let AI make it</h3><ul><li>The location and background</li><li>The lighting and mood</li><li>Smoke, weather, atmosphere</li><li>Background people nobody touches</li><li>Swapping a stand-in's look</li></ul></div>
+  </div>
+  <p style="margin-top:24px"><b>Golden rule:</b> every problem you fix on set is one you don't pay AI to fix later, in money, time and failed attempts.</p>
+ </div>
+</section>
+
+<section class="band alt" id="path">
+ <div class="in">
+  <h2>Pick your path</h2>
+  <p class="lead">Decide this first. It changes how you light the shoot.</p>
+  <div class="grid">
+   <div class="card"><span class="tag">Path A</span><h3>New world</h3>
+    <svg viewBox="0 0 240 90" role="img" aria-label="A gray wall turns into a city."><rect width="100" height="90" rx="8" fill="#9a9a96"/><circle cx="50" cy="38" r="9" fill="#333"/><rect x="38" y="48" width="24" height="34" rx="6" fill="#2f4f8f"/><path d="M108 45h22" stroke="var(--warm)" stroke-width="4"/><path d="M128 39l8 6-8 6z" fill="var(--warm)"/><rect x="140" width="100" height="90" rx="8" fill="#2a2433"/><path d="M140 60h12V35h14v25h10V25h16v35h12V40h14v20h22v30H140z" fill="#44394d"/><circle cx="190" cy="38" r="9" fill="#333"/><rect x="178" y="48" width="24" height="34" rx="6" fill="#2f4f8f"/></svg>
+    <p style="margin-top:8px">Shoot on a plain gray or white studio wall. AI swaps in a whole new location.</p><p class="note">For music videos, ads, impossible places.</p></div>
+   <div class="card"><span class="tag">Path B</span><h3>New light only</h3>
+    <svg viewBox="0 0 240 90" role="img" aria-label="A flat-lit room becomes a moody lamp-lit room."><rect width="100" height="90" rx="8" fill="#c9c3b8"/><rect x="62" y="40" width="20" height="30" fill="#8a7f70"/><circle cx="40" cy="38" r="9" fill="#333"/><rect x="28" y="48" width="24" height="34" rx="6" fill="#2f4f8f"/><path d="M108 45h22" stroke="var(--warm)" stroke-width="4"/><path d="M128 39l8 6-8 6z" fill="var(--warm)"/><rect x="140" width="100" height="90" rx="8" fill="#1d1a1a"/><circle cx="212" cy="44" r="26" fill="#ff9a4d" opacity=".35"/><rect x="202" y="40" width="20" height="30" fill="#ffb070"/><circle cx="180" cy="38" r="9" fill="#333"/><path d="M180 29a9 9 0 0 1 0 18z" fill="#ffb070"/><rect x="168" y="48" width="24" height="34" rx="6" fill="#2f4f8f"/></svg>
+    <p style="margin-top:8px">Shoot in the real room with flat, even light. AI adds the lamps, shadows and mood.</p><p class="note">For fixing shots, testing looks, no lighting kit.</p></div>
+   <div class="card"><span class="tag">Path A+B</span><h3>Both</h3>
+    <svg viewBox="0 0 240 90" role="img" aria-label="A gray wall becomes a night city with a strong warm light."><rect width="100" height="90" rx="8" fill="#9a9a96"/><circle cx="50" cy="38" r="9" fill="#333"/><rect x="38" y="48" width="24" height="34" rx="6" fill="#2f4f8f"/><path d="M108 45h22" stroke="var(--warm)" stroke-width="4"/><path d="M128 39l8 6-8 6z" fill="var(--warm)"/><rect x="140" width="100" height="90" rx="8" fill="#141a33"/><circle cx="222" cy="16" r="8" fill="#dfe6ff"/><path d="M140 70h100v20H140z" fill="#2a2433"/><path d="M140 20L190 30 190 82 140 82z" fill="#ff9a4d" opacity=".25"/><circle cx="190" cy="38" r="9" fill="#333"/><path d="M190 29a9 9 0 0 0 0 18z" fill="#ffb070"/><rect x="178" y="48" width="24" height="34" rx="6" fill="#2f4f8f"/></svg>
+    <p style="margin-top:8px">Studio wall, plus a big lighting change in the new world.</p><p class="note">Most expressive, most generations.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="plan">
+ <div class="in">
+  <h2>Step 1 · Plan before you shoot</h2>
+  <p class="lead">Make the AI pictures of your locations <i>first</i>. They tell you how to light the real shoot.</p>
+  <div class="two">
+   <ol class="steps">
+    <li><div class="n">1</div><div><b>Map every scene</b><span>Script or song, the look you want, and a scene list with the camera move for every shot. A music video can easily hit 35 scenes, so write them all down.</span></div></li>
+    <li><div class="n">2</div><div><b>Collect real reference photos</b><span>Pinterest and film stills, or better, go out and photograph real streets yourself ("texture capture"). The more real detail, the more real the world looks.</span></div></li>
+    <li><div class="n">3</div><div><b>Generate each location (a "plate"), one at a time</b><span>Photoreal model such as Seedream 5.0 Pro, references attached. Asking for 35 at once gave poor results; one by one works. The video can only be as good as these pictures.</span></div></li>
+    <li><div class="n">4</div><div><b>Note where the light comes from</b><span>For every plate: window, lamp, ceiling or moon? From which side? Warm or cool? Hard or soft?</span></div></li>
+    <li><div class="n">5</div><div><b>Places you return to: build them in 3D</b><span>A set used in many scenes stays far more consistent as a 3D world. Bake the lighting into the world, so it can't drift from prompt to prompt, and plan your frames inside it.</span></div></li>
+    <li><div class="n">6</div><div><b>Make character sheets</b><span>For extra AI people, generate the views below. For your real actors, photograph them instead (see Step 2).</span></div></li>
+    <li><div class="n">7</div><div><b>Decide where AI fills gaps, before you film</b><span>Mark exactly which moments AI will create (a transition, a move a real camera can't make). Keep everything else real.</span></div></li>
+    <li><div class="n">8</div><div><b>Map your real space onto the new one</b><span>Draw the floor plan of where you film (kitchen, hall, bedroom) and assign each room its new-world twin (ward, corridor, morgue). AI knows what a hospital looks like, but not which room connects to which.</span></div></li>
+    <li><div class="n">9</div><div><b>Put it all in one labelled PDF</b><span>e.g. "INSIDE · Apartment · Night". Bring it to the shoot.</span></div></li>
+   </ol>
+   <figure class="card">
+    <svg viewBox="0 0 500 300" role="img" aria-label="A character sheet: the same person as a face close-up, full body from the front, full body from behind, and both profiles.">
+     <rect width="500" height="300" rx="10" fill="var(--bg)"/>
+     <text x="16" y="30" font-family="Archivo,sans-serif" font-weight="600" font-size="17" fill="currentColor">Character sheet: 5 views, final costume</text>
+     <g font-family="Inter,sans-serif" font-size="13" fill="currentColor" text-anchor="middle">
+      <g transform="translate(55 0)"><circle cx="0" cy="125" r="36" fill="#3a3330"/><path d="M-38 155 Q0 178 38 155 L38 205 L-38 205z" fill="#2f4f8f"/><text y="262">Face</text></g>
+      <g transform="translate(150 0)"><circle cx="0" cy="88" r="16" fill="#3a3330"/><path d="M-22 110 Q0 102 22 110 L28 178 L14 178 L12 236 L3 236 L0 184 L-3 236 L-12 236 L-14 178 L-28 178z" fill="#2f4f8f"/><text y="262">Front</text></g>
+      <g transform="translate(240 0)"><circle cx="0" cy="88" r="16" fill="#241f1c"/><path d="M-22 110 Q0 102 22 110 L28 178 L14 178 L12 236 L3 236 L0 184 L-3 236 L-12 236 L-14 178 L-28 178z" fill="#243d70"/><text y="262">Back</text></g>
+      <g transform="translate(330 0)"><ellipse cx="-3" cy="88" rx="13" ry="16" fill="#3a3330"/><path d="M-10 86 l-9 5 9 3z" fill="#3a3330"/><path d="M-12 110 Q2 104 14 110 L16 178 L8 178 L6 236 L-4 236 L-6 178 L-14 178z" fill="#2f4f8f"/><text y="262">Left profile</text></g>
+      <g transform="translate(420 0)"><ellipse cx="3" cy="88" rx="13" ry="16" fill="#3a3330"/><path d="M10 86 l9 5 -9 3z" fill="#3a3330"/><path d="M12 110 Q-2 104 -14 110 L-16 178 L-8 178 L-6 236 L4 236 L6 178 L14 178z" fill="#2f4f8f"/><text y="262">Right profile</text></g>
+     </g>
+    </svg>
+    <figcaption>Real actors: photograph these in full costume, hair and makeup, in every outfit. Use the real photos as they are; don't let AI regenerate them. It also lets you make a missing shot later.</figcaption>
+   </figure>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="shoot">
+ <div class="in">
+  <h2>Step 2 · Shoot it right</h2>
+  <p class="lead">Five simple rules. Each one saves you AI attempts later.</p>
+  <div class="two">
+   <div>
+    <h3>Background and clothes</h3>
+    <div class="dd">
+     <div class="do"><svg viewBox="0 0 160 110" role="img" aria-label="Dark-shirt actor on gray wall stands out clearly."><rect width="160" height="110" rx="8" fill="#8f8f8b"/><circle cx="80" cy="38" r="13" fill="#3a3330"/><rect x="62" y="54" width="36" height="50" rx="8" fill="#2f4f8f"/></svg><div class="verdict">Do</div><p>Gray wall (best) or white wall. Clothes that contrast with it.</p></div>
+     <div class="dont"><svg viewBox="0 0 160 110" role="img" aria-label="White-shirt actor on white wall blends in."><rect width="160" height="110" rx="8" fill="#f3f3f1"/><circle cx="80" cy="38" r="13" fill="#3a3330"/><rect x="62" y="54" width="36" height="50" rx="8" fill="#ecebe8" stroke="#dcdbd7"/></svg><div class="verdict">Don't</div><p>White shirt on a white wall. AI can't tell where the person ends.</p></div>
+    </div>
+   </div>
+   <div>
+    <h3>Light to match the AI location</h3>
+    <div class="dd">
+     <div class="do"><svg viewBox="0 0 160 110" role="img" aria-label="Location has a window on the left, actor is lit from the left: match."><rect width="160" height="110" rx="8" fill="#3b3a40"/><rect x="8" y="16" width="30" height="50" fill="#cfe0ff"/><path d="M38 20L95 40 95 100 38 66z" fill="#cfe0ff" opacity=".25"/><circle cx="100" cy="44" r="13" fill="#3a3330"/><path d="M87 44a13 13 0 0 1 13-13v26a13 13 0 0 1-13-13z" fill="#cfe0ff" opacity=".7"/><rect x="82" y="60" width="36" height="44" rx="8" fill="#2f4f8f"/></svg><div class="verdict">Do</div><p>Window on the left in the plate, so light the actor from the left.</p></div>
+     <div class="dont"><svg viewBox="0 0 160 110" role="img" aria-label="Location has ceiling lights, actor is lit from the side: mismatch."><rect width="160" height="110" rx="8" fill="#3b3a40"/><rect x="40" y="6" width="80" height="6" fill="#f2fff6"/><circle cx="80" cy="44" r="13" fill="#3a3330"/><path d="M93 44a13 13 0 0 1-13 13V31a13 13 0 0 1 13 13z" fill="#ffb070" opacity=".75"/><rect x="62" y="60" width="36" height="44" rx="8" fill="#2f4f8f"/><text x="132" y="46" font-family="Inter" font-size="22" fill="var(--bad)">?</text></svg><div class="verdict">Don't</div><p>Hospital with ceiling lights, but the actor is lit by a window from the side.</p></div>
+    </div>
+   </div>
+   <div>
+    <h3>Shoot the real camera move</h3>
+    <div class="dd">
+     <div class="do"><svg viewBox="0 0 160 110" role="img" aria-label="Camera physically pulls back from the actor."><rect width="160" height="110" rx="8" fill="#9a9a96"/><circle cx="40" cy="44" r="12" fill="#3a3330"/><rect x="24" y="58" width="32" height="44" rx="8" fill="#2f4f8f"/><rect x="104" y="40" width="30" height="20" rx="4" fill="#1e1e1e"/><path d="M100 76h44" stroke="var(--ok)" stroke-width="4"/><path d="M142 70l8 6-8 6z" fill="var(--ok)"/></svg><div class="verdict">Do</div><p>Gimbal pull-back, push-in or track, filmed for real.</p></div>
+     <div class="dont"><svg viewBox="0 0 160 110" role="img" aria-label="One static wide shot, with a dashed box where AI would have to invent a close-up."><rect width="160" height="110" rx="8" fill="#9a9a96"/><circle cx="80" cy="56" r="6" fill="#3a3330"/><rect x="73" y="63" width="14" height="22" rx="4" fill="#2f4f8f"/><rect x="62" y="44" width="36" height="46" fill="none" stroke="var(--bad)" stroke-width="2" stroke-dasharray="5 4"/></svg><div class="verdict">Don't</div><p>One wide shot, hoping AI will "zoom in". It has to invent the face.</p></div>
+    </div>
+   </div>
+   <div>
+    <h3>Real contact, real props</h3>
+    <div class="dd">
+     <div class="do"><svg viewBox="0 0 160 110" role="img" aria-label="A stand-in actor hands the hero a can."><rect width="160" height="110" rx="8" fill="#9a9a96"/><circle cx="50" cy="40" r="12" fill="#3a3330"/><rect x="34" y="54" width="32" height="48" rx="8" fill="#2f4f8f"/><circle cx="112" cy="40" r="12" fill="#6b6b6b"/><rect x="96" y="54" width="32" height="48" rx="8" fill="#777"/><path d="M66 66h30" stroke="#3a3330" stroke-width="5"/><rect x="76" y="56" width="9" height="14" rx="2" fill="var(--warm)"/></svg><div class="verdict">Do</div><p>A stand-in hands over an energy-drink can. AI turns them into the character, and the can into a wine glass.</p></div>
+     <div class="dont"><svg viewBox="0 0 160 110" role="img" aria-label="The hero mimes holding nothing."><rect width="160" height="110" rx="8" fill="#9a9a96"/><circle cx="80" cy="40" r="12" fill="#3a3330"/><rect x="64" y="54" width="32" height="48" rx="8" fill="#2f4f8f"/><path d="M96 66h22" stroke="#3a3330" stroke-width="5"/><circle cx="126" cy="66" r="8" fill="none" stroke="var(--bad)" stroke-width="2" stroke-dasharray="4 3"/></svg><div class="verdict">Don't</div><p>Miming with empty hands and asking AI to add the person or object.</p></div>
+    </div>
+   </div>
+  </div>
+  <div class="card" style="margin-top:24px">
+   <h3>Lighting: matched or flat?</h3>
+   <p><b>Matched (Path A):</b> light the actor the way the AI location is lit. Close is fine; AI is forgiving. Best when the look is locked.<br><b>Flat (Path B, or A when plans may change):</b> one big soft bounce, lamps off, no deep shadows. Every shadow on a face is lost detail, and nothing is "baked in", so a day scene can still become night later.<br><b>Either way:</b> same setup for every angle of a scene, and clean sound or vocals where lips must sync.</p>
+  </div>
+  <div class="grid" style="margin-top:16px">
+   <div class="card"><h3>Camera: smaller files win</h3><p>FX3 or FX6 are the sweet spot. Huge ARRI files are hard to get into AI tools; a phone works but gives the AI less detail to build on.</p></div>
+   <div class="card"><h3>Get every shot on the day</h3><p>Shoot all the coverage you'll need. A missing shot has to be generated fully by AI and often won't match. It feels odd filming a blank wall, so follow the shot list.</p></div>
+   <div class="card"><h3>Many cameras at once (optional)</h3><p>A feature shot on 8 cameras at once got 8 angles of one performance. Angles from the same side can be stacked into one labelled "performance sheet" video for the AI (see Step 3).</p></div>
+   <div class="card"><h3>Working alone?</h3><p>A motorised slider or dolly gives you real tracking moves with no crew. Window light plus one tube light and a silk was enough for a whole one-take.</p></div>
+   <div class="card"><h3>Only what they touch</h3><p>No set walls needed. A credit card became an oyster, a metal pipe became a sword, a real bike stayed a bike. A stand-in carrying a tray became a different person.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="finish">
+ <div class="in">
+  <h2>Step 3 · Finish with AI</h2>
+  <p class="lead">Lock the look on a still picture first (cheap), then turn the video into it (expensive).</p>
+  <div class="pipe flow" role="list" aria-label="Finishing pipeline">
+   <div role="listitem"><b>Edit</b><small>Cut the scene. For music, swap in a vocals-only track.</small></div><span class="arrow" aria-hidden="true">→</span>
+   <div role="listitem"><b>Export clips</b><small>One per shot, 4–30 s (10–15 ideal), never cut mid-shot.</small></div><span class="arrow" aria-hidden="true">→</span>
+   <div role="listitem"><b>Grab a still</b><small>One sharp frame per clip.</small></div><span class="arrow" aria-hidden="true">→</span>
+   <div role="listitem" class="hot"><b>Look frame</b><small>AI relights or re-places the still. Approve one.</small></div><span class="arrow" aria-hidden="true">→</span>
+   <div role="listitem" class="hot"><b>Draft video</b><small>Clip + look frame into Seedance at 480p.</small></div><span class="arrow" aria-hidden="true">→</span>
+   <div role="listitem"><b>Check</b><small>Face, lips, light, camera. Redo if needed.</small></div><span class="arrow" aria-hidden="true">→</span>
+   <div role="listitem"><b>Final</b><small>Render at 720p, or 1080p/4K for wides and hero shots.</small></div><span class="arrow" aria-hidden="true">→</span>
+   <div role="listitem"><b>Rebuild</b><small>Back on the timeline, sync to vocals, grade with one LUT, then put the full song back.</small></div>
+  </div>
+  <div class="two" style="margin-top:24px">
+   <figure class="card">
+    <svg viewBox="0 0 420 240" role="img" aria-label="A performance sheet: one video frame split into three labelled angles of the same take, camera A wide, camera B medium, camera C close.">
+     <rect width="420" height="240" rx="10" fill="var(--bg)"/>
+     <text x="16" y="28" font-family="Archivo,sans-serif" font-weight="600" font-size="17" fill="currentColor">Performance sheet: one video, several angles</text>
+     <g font-family="Inter,sans-serif" font-size="13" fill="#fff">
+      <rect x="16" y="44" width="124" height="180" rx="6" fill="#8f8f8b"/><circle cx="78" cy="130" r="9" fill="#3a3330"/><rect x="68" y="140" width="20" height="40" rx="5" fill="#2f4f8f"/><rect x="22" y="50" width="60" height="22" rx="4" fill="#141414"/><text x="52" y="66" text-anchor="middle">CAM A</text>
+      <rect x="148" y="44" width="124" height="180" rx="6" fill="#8f8f8b"/><circle cx="210" cy="120" r="18" fill="#3a3330"/><rect x="188" y="140" width="44" height="84" rx="10" fill="#2f4f8f"/><rect x="154" y="50" width="60" height="22" rx="4" fill="#141414"/><text x="184" y="66" text-anchor="middle">CAM B</text>
+      <rect x="280" y="44" width="124" height="180" rx="6" fill="#8f8f8b"/><circle cx="342" cy="140" r="40" fill="#3a3330"/><rect x="286" y="50" width="60" height="22" rx="4" fill="#141414"/><text x="316" y="66" text-anchor="middle">CAM C</text>
+     </g>
+    </svg>
+    <figcaption>When the tool only takes a few seconds of input, put several angles of the same take side by side in one clip and label each. Use angles from the same side of the action.</figcaption>
+   </figure>
+   <div class="card">
+    <h3>Long continuous shots</h3>
+    <p>Seedance 2.5 takes up to 30 seconds, enough for a one-take intro. Write it as timestamps, or it will wander:</p>
+    <pre>0–5s   crane down toward the artist's eye
+5–10s  push through the eye into a dark room
+10–15s land on the artist in the first scene
+15–30s ...</pre>
+    <p class="note" style="margin-top:8px">Plan your transitions (for example, a cut to black between rooms) in the prompt too.</p>
+   </div>
+  </div>
+
+  <div class="two" style="margin-top:24px">
+   <div class="card">
+    <h3>Export settings</h3>
+    <table class="stack"><thead><tr><th>Setting</th><th>Use</th></tr></thead><tbody>
+     <tr><td>File type</td><td>MP4, H.264 (convert camera MXF files first)</td></tr>
+     <tr><td>Size</td><td>1080p, under 100 MB per clip</td></tr>
+     <tr><td>Length</td><td>4 to 30 seconds, whole seconds (4.018 s → 4 s)</td></tr>
+     <tr><td>Too short?</td><td>Extend to 4 s, trim back in the edit later</td></tr>
+     <tr><td>Audio</td><td>Keep it in: lip-sync needs it</td></tr>
+     <tr><td>Log or colour?</td><td>Both work; graded colour can help the AI separate the subject</td></tr>
+    </tbody></table>
+   </div>
+   <div class="card">
+    <h3>File names</h3>
+    <pre>S01_SH03_v01_plate.mp4     the real clip
+S01_SH03_v01_still.png     frame from the clip
+S01_SH03_v01_ref.png       approved AI look frame
+S01_SH03_v01_draft480.mp4  cheap test video
+S01_SH03_v01_final.mp4     approved, high res</pre>
+    <p class="note" style="margin-top:8px">S = scene, SH = shot, v = version.</p>
+    <h3 style="margin-top:16px">Expect 3–4 tries per shot</h3>
+    <p>That's normal. Judge each try like a director and change one line of the prompt at a time, so you know what fixed it.</p>
+    <h3 style="margin-top:16px">Most common mistakes</h3>
+    <p><b>Light on the wrong side of the face.</b> Always say "camera-left" or "camera-right".<br><b>Video snaps to the location photo's angle.</b> Say the photo is for place and light only. The camera follows your clip.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="onetake">
+ <div class="in">
+  <h2>One-takes and AI transitions</h2>
+  <p class="lead">To make several real shots feel like one continuous take, film each part for real and let AI generate only the joins.</p>
+  <figure class="card">
+   <div class="scroll"><svg style="min-width:640px" viewBox="0 0 900 190" role="img" aria-label="Timeline: real shot 1, then an AI-made transition, then real shot 2, another AI transition, then real shot 3. Each AI join is built from the last 5 seconds of the shot before and the first 5 seconds of the shot after.">
+    <g font-family="Inter,sans-serif" font-size="14">
+     <rect x="0" y="50" width="230" height="56" rx="8" fill="currentColor" opacity=".9"/><text x="115" y="84" text-anchor="middle" fill="var(--bg)">Real shot 1 · walk in</text>
+     <rect x="236" y="50" width="120" height="56" rx="8" fill="var(--warm)"/><text x="296" y="84" text-anchor="middle" fill="#fff">AI join</text>
+     <rect x="362" y="50" width="200" height="56" rx="8" fill="currentColor" opacity=".9"/><text x="462" y="84" text-anchor="middle" fill="var(--bg)">Real shot 2 · POV</text>
+     <rect x="568" y="50" width="120" height="56" rx="8" fill="var(--warm)"/><text x="628" y="84" text-anchor="middle" fill="#fff">AI join</text>
+     <rect x="694" y="50" width="206" height="56" rx="8" fill="currentColor" opacity=".9"/><text x="797" y="84" text-anchor="middle" fill="var(--bg)">Real shot 3 · track out</text>
+     <path d="M180 112 v20 h56 M356 132 h56 v-20" stroke="var(--warm)" stroke-width="2" fill="none"/>
+     <text x="296" y="156" text-anchor="middle" fill="currentColor">last 5 s + first 5 s</text>
+     <text x="296" y="176" text-anchor="middle" fill="currentColor" opacity=".7">go in as video references</text>
+     <text x="0" y="30" fill="currentColor" font-family="Archivo,sans-serif" font-weight="600" font-size="16">Real footage carries the story; AI only stitches</text>
+    </g>
+   </svg></div>
+   <figcaption>Video references, not still images: a still can't tell the AI which way the camera is moving or how fast.</figcaption>
+  </figure>
+  <div class="grid" style="margin-top:24px">
+   <div class="card"><h3>Don't use AI twice</h3><p>If you'll change the whole environment later, AI will already redraw every frame. Fill gaps with AI only where filming was impossible, so you don't generate on top of a generation.</p></div>
+   <div class="card"><h3>Keep failed tries</h3><p>Download a wrong generation, show it to your prompt assistant (Claude, ChatGPT), point to what went wrong, then fix the prompt or references. Failures teach the next attempt.</p></div>
+   <div class="card"><h3>Hide the seam</h3><p>AI clips rarely line up perfectly. Overlay the two clips in your editor, nudge the AI clip's position and zoom until they match, then add a short dissolve. Can't match it? Cut on an action or on a flash of light.</p></div>
+   <div class="card"><h3>Block the space in 3D</h3><p>Ask an assistant, or Higgsfield's Blender connector, to place cameras and actor in a simple 3D version of the new location. Render frames at the start, middle and end of each move as structure references. You don't need to know Blender.</p></div>
+  </div>
+  <h3 style="margin-top:32px">Give every reference one job</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Reference</th><th>Its job</th></tr></thead><tbody>
+   <tr><td>Your real clip</td><td>Actor motion, camera motion, timing, framing and lens character. This is what makes it look filmed, not like a video game.</td></tr>
+   <tr><td>Last 5 s of the previous clip</td><td>"Here's where we're coming from", for continuity across a join</td></tr>
+   <tr><td>3D blockout frames</td><td>Exact layout and framing at the start, middle and end of the move</td></tr>
+   <tr><td>Look image</td><td>What the new place looks like: materials, colour, light (e.g. Nano Banana)</td></tr>
+   <tr><td>Character sheet</td><td>Who the person is, from any angle</td></tr>
+  </tbody></table></div>
+  <p class="note" style="margin-top:16px">Clip length: tools cap around 30 s, but 15 s or less gives the most reliable results.</p>
+ </div>
+</section>
+
+<section class="band" id="real">
+ <div class="in">
+  <h2>Make it look real: the last 10%</h2>
+  <p class="lead">AI footage is too perfect. Real cameras are a little soft, a little noisy and imperfect at the edges. Add that back in the edit.</p>
+  <ol class="steps">
+   <li><div class="n">1</div><div><b>Add real lens character</b><span>A depth-blur tool (such as a "cine depth blur" effect): shallower focus where you want it, a touch of anamorphic softness and chromatic aberration at the edges.</span></div></li>
+   <li><div class="n">2</div><div><b>Soften over-sharp edges</b><span>AI loves razor-sharp outlines. In Resolve's Fusion: Edge Detect → use it as the mask (alpha) for a Gaussian Blur, then blur just those edges until nothing looks cut out.</span></div></li>
+   <li><div class="n">3</div><div><b>Add light grain</b><span>A little, not a lot. Every real camera has some noise; clean AI footage gives itself away.</span></div></li>
+   <li><div class="n">4</div><div><b>Grade everything together</b><span>One LUT or grade across real and AI shots, so they read as one film.</span></div></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band alt" id="prompt">
+ <div class="in">
+  <h2>Prompt builder</h2>
+  <p class="lead">Fill in the boxes. It writes the prompt in the same order every time, so when a shot comes out wrong you know which line to fix. Paste it into Seedance or hand it to Claude.</p>
+  <div class="pipe" role="list" aria-label="Prompt order" style="margin-bottom:24px">
+   <div role="listitem" class="hot"><b>1 Style</b><small>Same words in every prompt</small></div>
+   <div role="listitem"><b>2 Performance</b><small>What they do, never what they say</small></div>
+   <div role="listitem"><b>3 Location</b><small>What to keep from the location image</small></div>
+   <div role="listitem"><b>4 Look and light</b><small>Light image + light in words</small></div>
+   <div role="listitem"><b>5 Camera</b><small>Angle, lens, move</small></div>
+   <div role="listitem"><b>6 Sound</b><small>The world around them</small></div>
+  </div>
+  <div class="two">
+   <form id="f">
+    <label for="path">Path</label>
+    <select id="track"><option value="A">A · New world</option><option value="B">B · New light only</option><option value="AB">A+B · Both</option></select>
+    <label for="style">1 · Style line (keep identical for the whole film)</label>
+    <select id="style">
+     <option>Photoreal feature film, shot on ARRI Alexa with Panavision primes, 35mm film look, fine grain, natural skin texture</option>
+     <option>Photoreal, anamorphic lenses, ARRI Alexa 35, low-key motivated lighting, 35mm film grain, natural skin texture</option>
+     <option>Photoreal, handheld documentary feel, 16mm film grain, available light, natural skin texture</option>
+    </select>
+    <label for="act">2 · Performance: what they physically do, beat by beat (no dialogue)</label>
+    <textarea id="act">0–4s: he lies on the rubble, chest heaving, then turns his head toward camera.
+4–8s: he pushes up onto one elbow and looks past the lens.</textarea>
+    <label for="place">3 · Location: where, and what to keep from the image</label>
+    <input id="place" value="a ruined city street at dusk; keep the collapsed overpass, the burnt bus and the street layout">
+    <label for="light">4 · Look and light: mood, colours, main and fill light</label>
+    <input id="light" value="dusty orange and teal; main light from a burning building camera-left, cool sky fill in the shadows">
+    <label for="cam">5 · Camera</label>
+    <input id="cam" value="keep the move and framing exactly as in the clip: low angle, 35mm lens, slow push-in, focus racks to the skyline at 4s">
+    <label for="snd">6 · Sound</label>
+    <input id="snd" value="distant sirens, crackling fire, wind carrying ash">
+    <label for="dur">Clip length (seconds)</label>
+    <input id="dur" type="number" min="4" max="30" step="1" value="8" inputmode="numeric" aria-describedby="durh">
+    <p class="note" id="durh" style="margin-top:8px">4 to 30 seconds. Match your exported clip.</p>
+    <p class="note">Sample values above: replace them with your shot.</p>
+   </form>
+   <div>
+    <div class="row"><div class="seg" role="group" aria-label="Prompt format"><button type="button" id="mText" aria-pressed="true">Text</button><button type="button" id="mJson" class="ghost" aria-pressed="false">JSON</button></div><span id="msg" class="note" aria-live="polite"></span><button type="button" id="copy">Copy prompt</button></div>
+    <pre id="out"></pre>
+    <p class="note" style="margin-top:8px">Attach and tag: <b>@video1</b> = your clip, <b>@image1</b> = approved look frame, <b>@image2+</b> = location, lighting reference, props, character sheets. A lighting reference image plus the light in words lands far better than either alone.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="check">
+ <div class="in">
+  <h2>Checklist before you call a shot done</h2>
+  <div class="two">
+   <ul class="check" id="qc"></ul>
+   <div class="card">
+    <h3>The #1 giveaway</h3>
+    <p>In a blind test, a viewer spotted the AI version by the <b>skin</b>: too soft, slightly waxy, worse the closer the camera got.</p>
+    <p><b>Fixes:</b> ask for "natural skin texture, no smoothing", light close-ups for real so AI only nudges them, add real film grain over everything, render close-ups at 1080p or higher.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="limits">
+ <div class="in">
+  <h2>Where AI works well, and where it struggles</h2>
+  <p class="lead">A rough guide from the tutorials' tests and the professionals they quoted, not a measurement.</p>
+  <div class="two">
+   <div id="good"></div>
+   <div>
+    <div class="card" style="margin-bottom:16px"><h3>A real result, honestly scored</h3>
+     <div class="meter"><span>Ease of process</span><div><div class="bar"><i style="width:80%;background:var(--ok)"></i></div><small class="lvl">8 / 10</small></div></div>
+     <div class="meter"><span>Visual quality</span><div><div class="bar"><i style="width:70%;background:var(--warm)"></i></div><small class="lvl">7 / 10</small></div></div>
+     <div class="meter"><span>Time saved</span><div><div class="bar"><i style="width:100%;background:var(--ok)"></i></div><small class="lvl">10 / 10</small></div></div>
+     <div class="meter"><span>Money saved</span><div><div class="bar"><i style="width:90%;background:var(--ok)"></i></div><small class="lvl">9 / 10</small></div></div>
+     <p class="note" style="margin-top:16px">A solo filmmaker's self-scores for a ~2-minute one-take turned into a hospital: one weekend, about $450 in generations. Quality lost points because AI redraws the frame and loses the real camera's own look.</p>
+    </div>
+    <div class="card"><h3>Still learn to light</h3><p>AI copies a look. It doesn't invent light that tells a story, like rain shadows on a face that read as tears. Use AI to test lighting ideas before a shoot, or to rescue a shot after, not to replace the thinking.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="money">
+ <div class="in">
+  <h2>Seven ways to spend less</h2>
+  <div class="grid" id="save"></div>
+ </div>
+</section>
+
+<section class="band" id="words">
+ <div class="in">
+  <h2>Glossary</h2>
+  <dl id="gl"></dl>
+ </div>
+</section>
+
+<footer class="band dark"><div class="in"><p class="note">Hybrid live action + AI · standard operating procedure v1.3 · December 2026. Tool names and limits come from the tutorials and can change: check your platform.</p></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const qc=["Face looks exactly like the real actor","Expressions and small movements kept","Lips match the words","Camera move matches the real clip (not the location photo)","Light falls on the correct side of the face","Light matches the shots before and after","Skin looks natural, not waxy","No glowing edges around the person","Hands and props stay solid","No flicker in the shadows","Location details stay the same between shots","Costume matches the outfit photos"];
+$('qc').innerHTML=qc.map((t,i)=>`<li><label><input type="checkbox" id="qc${i}"> ${esc(t)}</label></li>`).join('');
+
+const good=[["Wide shots and big, deep locations",92,"ok"],["Drone shots (can't light them anyway)",90,"ok"],["Moving light on a moving person",78,"ok"],["Testing lighting looks before a shoot",88,"ok"],["Fixing one shot instead of a reshoot",72,"ok"],["Medium shots",60,"warm"],["Close-ups and skin detail",32,"bad"],["Light on the right side of the face",40,"bad"],["Fast movement and fine shadows",35,"bad"]];
+$('good').innerHTML=good.map(([t,v,c])=>`<div class="meter"><span>${esc(t)}</span><div><div class="bar" role="img" aria-label="${v>70?'Strong':v>50?'Okay':'Weak'}"><i style="width:${v}%;background:var(--${c})"></i></div><small class="lvl">${v>70?'Strong':v>50?'Okay':'Weak'}</small></div></div>`).join('');
+
+const save=[["Plain background","Fewer things for AI to fix means fewer tries."],["Match light on set","AI only nudges, it doesn't rebuild."],["Lock the look on a still","Pictures cost little. Video costs a lot."],["Draft at 480p","Find mistakes cheaply. Upscale only the winner."],["720p by default","Save 1080p and 4K for wides and hero shots."],["Don't generate twice","Let AI fill only real gaps; the environment pass will redraw everything anyway."],["Clips of 5 to 15 seconds","Longer, busier clips fail more often. Up to 30 s only for planned one-takes."]];
+$('save').innerHTML=save.map(([h,p],i)=>`<div class="card"><div class="big">${i+1}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+
+const gl=[["Cyc","A studio wall that curves into the floor, so there's no visible corner. Usually white or gray."],["Plate","An AI-made picture of a location, used as the background reference."],["Look frame","One still from your clip, changed by AI into the final look. The video copies it."],["Motivation of light","Where light in a scene seems to come from: a window, lamp, moon."],["Stand-in","A person or object on set for the real actor to interact with. AI changes how it looks later."],["Character sheet","Four views of an AI person so they stay the same from every angle."],["Video-to-video (V2V)","AI that takes your real clip and redraws it, keeping the motion."],["Vocal stem","The song with only the singing, no music. Helps lip-sync."],["Log","A flat, washed-out camera picture style that keeps more detail for grading."],["Draft / upres","A cheap low-resolution test first, then the same result rendered sharp."],["Camera-left / right","Left or right as seen from the camera, not the actor."],["Performance sheet","Several camera angles of the same take placed side by side in one labelled video, so the AI sees the whole performance."],["Texture capture","Photographing real streets and corners to build AI locations from."],["Style line","One sentence describing the whole film's look, copied word for word into every prompt."],["3D blockout","A rough 3D model of a set, used only to place cameras and actors and get the layout right."],["Cut on action","Hiding a cut inside a fast movement or a flash, so the eye doesn't notice the join."],["LUT","A colour preset applied in the edit so every shot gets the same grade."],["MCP","A connector that lets Claude drive a tool like Higgsfield for you."]];
+$('gl').innerHTML=gl.map(([t,d])=>`<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('');
+
+let mode='text';
+const v=id=>$(id).value.trim();
+function build(){
+ const p=$('track').value;
+ const keep="Use @video1 as the exact source of performance, motion, timing and camera movement. Do NOT change the actor's face, likeness, expressions, body or voice. Keep lip-sync locked to the original audio.";
+ const ref=p==='B'?"Keep the room and every object as in @video1; only the light changes, to match @image1.":"@image1 is a reference for environment and lighting ONLY: do NOT lock the camera to its angle. The perspective follows @video1.";
+ const L={style:$('style').value,performance:v('act'),location:p==='B'?'the room as filmed in @video1':v('place'),look_and_light:v('light'),camera:v('cam'),sound:v('snd')};
+ if(mode==='text'){
+  return `[REQUIREMENTS]\n${keep}\n${ref}\n\n[1 STYLE]\n${L.style}.\n\n[2 PERFORMANCE]\n${L.performance}\n\n[3 LOCATION]\n${L.location}.\n\n[4 LOOK AND LIGHT]\n${L.look_and_light}.\n\n[5 CAMERA]\n${L.camera}.\n\n[6 SOUND]\n${L.sound}.`;
+ }
+ return JSON.stringify({model:"seedance-2.5",resolution:"480p",duration_s:Number($('dur').value)||8,
+  references:{video1:"real clip or performance sheet: performance, motion, timing, camera",image1:p==='B'?"look frame: lighting only":"location: environment and lighting only",image2:"character sheet / lighting reference"},
+  requirements:[keep,ref],...L,performance:L.performance.split('\n').filter(Boolean)},null,2);
+}
+function render(){$('out').textContent=build();for(const[b,m]of[[$('mText'),'text'],[$('mJson'),'json']]){b.className=mode===m?'':'ghost';b.setAttribute('aria-pressed',mode===m)}}
+$('f').addEventListener('input',render);
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('mText').addEventListener('click',()=>{mode='text';render()});
+$('mJson').addEventListener('click',()=>{mode='json';render()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('msg').textContent='Prompt copied'}catch(e){$('msg').textContent='Copying was blocked. Select the prompt text and copy it.'}});
+render();
+}
+</script>
+</body>
+</html>
